@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Applies a saved light/dark choice before first paint to avoid a flash. No saved choice = follow the system. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("risrash-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}` }} />
-      </head>
+    <html lang="en">
       <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );

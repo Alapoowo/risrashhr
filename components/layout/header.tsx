@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/lib/site";
 import { Logo } from "./logo";
-import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -25,11 +24,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
           <Link href="/careers" className="rounded bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-primary-hover">Submit Your CV</Link>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
-        <ThemeToggle />
         <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}
           className="inline-flex size-10 items-center justify-center rounded border border-line text-ink hover:bg-tint lg:hidden">
           {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
