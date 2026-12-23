@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Risrash design tokens — sourced from the Stitch design system. Change here only. */
+@theme {
+  --color-primary: #1455a0;
+  --color-on-primary: #ffffff;
+  --color-navy: #102d50;
+  --color-tint: #eaf3fc;
+  --color-secondary-container: #dce9f8;
+  --color-canvas: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-surface-low: #f1f5fa;
+  --color-ink: #172b45;
+  --color-ink-muted: #4d5e73;
+  --color-outline: #68788d;
+  --color-line: #d5dfeb;
+  --color-success: #0f7b4d;
+  --color-success-tint: #e6f5ee;
+  --color-warning: #9a5b00;
+  --color-warning-tint: #fef3e2;
+  --color-danger: #ba1a1a;
+  --color-danger-tint: #ffdad6;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
