@@ -1,29 +1,113 @@
 @import "tailwindcss";
 
-/* Risrash design tokens — sourced from the Stitch design system. Change here only. */
-@theme {
-  --color-primary: #1455a0;
-  --color-on-primary: #ffffff;
-  --color-navy: #102d50;
-  --color-tint: #eaf3fc;
-  --color-secondary-container: #dce9f8;
-  --color-canvas: #f7f9fc;
-  --color-surface: #ffffff;
-  --color-surface-low: #f1f5fa;
-  --color-ink: #172b45;
-  --color-ink-muted: #4d5e73;
-  --color-outline: #68788d;
-  --color-line: #d5dfeb;
-  --color-success: #0f7b4d;
-  --color-success-tint: #e6f5ee;
-  --color-warning: #9a5b00;
-  --color-warning-tint: #fef3e2;
-  --color-danger: #ba1a1a;
-  --color-danger-tint: #ffdad6;
+/*
+  Risrash design tokens (from the Stitch design system). Edit values here only.
+  Theme: follows the visitor's system setting by default. A visitor can force
+  light or dark with the header toggle, stored as data-theme on <html>.
+*/
+:root {
+  color-scheme: light;
+  --primary: #1455a0;
+  --on-primary: #ffffff;
+  --primary-hover: #102d50;
+  --navy: #102d50;
+  --tint: #eaf3fc;
+  --secondary-container: #dce9f8;
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+  --surface-low: #f1f5fa;
+  --ink: #172b45;
+  --ink-muted: #4d5e73;
+  --outline: #68788d;
+  --line: #d5dfeb;
+  --inverse: #ffffff;
+  --on-inverse: #102d50;
+  --success: #0f7b4d;
+  --success-tint: #e6f5ee;
+  --warning: #9a5b00;
+  --warning-tint: #fef3e2;
+  --danger: #ba1a1a;
+  --danger-tint: #ffdad6;
+}
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --primary: #a9c7ff;
+    --on-primary: #003062;
+    --primary-hover: #cfe0ff;
+    --navy: #070e18;
+    --tint: #1e3b61;
+    --secondary-container: #dce9f8;
+    --canvas: #0b1626;
+    --surface: #102d50;
+    --surface-low: #16365d;
+    --ink: #e6edf6;
+    --ink-muted: #b8c7d9;
+    --outline: #8b9eb5;
+    --line: #2c476b;
+    --inverse: #e6edf6;
+    --on-inverse: #0b1626;
+    --success: #6fd3a3;
+    --success-tint: #123a2b;
+    --warning: #f0b45a;
+    --warning-tint: #3b2a0c;
+    --danger: #ffb4ab;
+    --danger-tint: #5a1a16;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #a9c7ff;
+  --on-primary: #003062;
+  --primary-hover: #cfe0ff;
+  --navy: #070e18;
+  --tint: #1e3b61;
+  --secondary-container: #dce9f8;
+  --canvas: #0b1626;
+  --surface: #102d50;
+  --surface-low: #16365d;
+  --ink: #e6edf6;
+  --ink-muted: #b8c7d9;
+  --outline: #8b9eb5;
+  --line: #2c476b;
+  --inverse: #e6edf6;
+  --on-inverse: #0b1626;
+  --success: #6fd3a3;
+  --success-tint: #123a2b;
+  --warning: #f0b45a;
+  --warning-tint: #3b2a0c;
+  --danger: #ffb4ab;
+  --danger-tint: #5a1a16;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-navy: var(--navy);
+  --color-tint: var(--tint);
+  --color-secondary-container: var(--secondary-container);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-outline: var(--outline);
+  --color-line: var(--line);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -35,15 +119,15 @@ html {
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 24px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
