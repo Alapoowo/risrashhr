@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 import { can, ROLE_LABEL, type Permission } from "@/lib/permissions";
 import { signOut } from "@/app/actions/auth";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin" }, robots: { index: false, follow: false } };
 
@@ -28,7 +29,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-1 flex-col lg:flex-row">
       <aside className="border-b border-line bg-surface lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between gap-3 px-4 py-4 lg:block"><Logo /></div>
+        <div className="flex items-center justify-between gap-3 px-4 py-4 lg:block"><Logo /><div className="lg:hidden"><ThemeToggle /></div></div>
         <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pb-6">
           {NAV.filter((n) => !n.perm || can(admin.role, n.perm)).map((n) => (
             <Link key={n.href} href={n.href} className="flex shrink-0 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-ink-muted hover:bg-tint hover:text-ink"><n.icon className="size-4" aria-hidden />{n.label}</Link>
@@ -39,6 +40,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
           <p className="mb-3 text-xs text-ink-muted">{ROLE_LABEL[admin.role]}</p>
           <div className="flex items-center gap-2">
             <form action={signOut}><button type="submit" className="inline-flex items-center gap-2 rounded border border-line px-3 py-2 text-sm font-medium hover:bg-tint"><LogOut className="size-4" aria-hidden />Sign out</button></form>
+            <ThemeToggle />
           </div>
         </div>
       </aside>

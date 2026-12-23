@@ -2,8 +2,19 @@
 
 /*
   Risrash design tokens (from the Stitch design system). Edit values here only.
-  Theme: follows the visitor's browser/system setting (light or dark). No toggle.
+  Theme: follows the visitor's browser setting by default. The header button
+  switches between light and dark (no "system" option); the choice is stored as
+  data-theme on <html>.
 */
+
+/* Tailwind `dark:` follows the same rule as the tokens below (button choice, else browser). */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
 :root {
   color-scheme: light;
   --primary: #1455a0;
@@ -30,7 +41,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --primary: #a9c7ff;
     --on-primary: #003062;
@@ -54,6 +65,31 @@
     --danger: #ffb4ab;
     --danger-tint: #5a1a16;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #a9c7ff;
+  --on-primary: #003062;
+  --primary-hover: #cfe0ff;
+  --navy: #070e18;
+  --tint: #1e3b61;
+  --secondary-container: #dce9f8;
+  --canvas: #0b1626;
+  --surface: #102d50;
+  --surface-low: #16365d;
+  --ink: #e6edf6;
+  --ink-muted: #b8c7d9;
+  --outline: #8b9eb5;
+  --line: #2c476b;
+  --inverse: #e6edf6;
+  --on-inverse: #0b1626;
+  --success: #6fd3a3;
+  --success-tint: #123a2b;
+  --warning: #f0b45a;
+  --warning-tint: #3b2a0c;
+  --danger: #ffb4ab;
+  --danger-tint: #5a1a16;
 }
 
 @theme inline {
